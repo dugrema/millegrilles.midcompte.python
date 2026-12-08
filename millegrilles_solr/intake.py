@@ -115,10 +115,13 @@ class IntakeHandler:
         leases = message['leases']
         secret_keys = message['secret_keys']
 
-        # Index keys by cle_id
+        # Index keys by identifier (V2: keyId; V1 legacy: cle_id — formats disjoints, A1)
         keys = dict()
         for key in secret_keys:
-            keys[key['cle_id']] = key
+            key_id = key.get('keyId') or key.get('cle_id')
+            if key_id is None:
+                raise KeyError("secret_keys: entree sans keyId/cle_id")
+            keys[key_id] = key
 
         # Inject key dict in all jobs
         for job in leases:
@@ -170,7 +173,8 @@ class IntakeHandler:
         metadata = job['metadata']
         key_id = metadata.get('cle_id') or metadata.get('ref_hachage_bytes') or job['version']['fuuid']
         key = job['keys'][key_id]
-        decrypted_key = key['cle_secrete_base64']
+        # V2 (CleSecreteSerialisee, D-033): secret_base64; fallback V1 legacy
+        decrypted_key = key.get('secret_base64') or key['cle_secrete_base64']
         decrypted_key_bytes: bytes = multibase.decode('m'+decrypted_key)
 
         return decrypted_key_bytes, key

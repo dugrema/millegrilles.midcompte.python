@@ -1,7 +1,13 @@
 from typing import Optional, TypedDict
 
 
-class SecretKeyDict(TypedDict):
+class SecretKeyDict(TypedDict, total=False):
+    # V2 (CleSecreteSerialisee, structfix D-033): identification par keyId,
+    # secret dans secret_base64.
+    keyId: str
+    secret_base64: str
+    verification: Optional[str]
+    # V1 legacy (compat lecture des anciennes reponses — formats disjoints, A1)
     cle_id: str
     cle_secrete_base64: str
     format: Optional[str]

@@ -125,5 +125,7 @@ class StreamingManager:
         # else:
         #     raise Exception('Number of received key != 1')
 
-        key_bytes: bytes = multibase.decode('m'+key_decryption['cle_secrete_base64'])
+        # V2 (CleSecreteSerialisee, D-033): secret_base64; fallback V1 legacy
+        secret_b64 = key_decryption.get('secret_base64') or key_decryption['cle_secrete_base64']
+        key_bytes: bytes = multibase.decode('m'+secret_b64)
         return key_response, key_bytes, token_expiration

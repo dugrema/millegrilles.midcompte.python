@@ -92,7 +92,9 @@ class IntakeHandler:
         if parsed.get('ok') is not True:
             raise KeyRetrievalException('Error getting key: %s' % parsed.get('err'))
 
-        decrypted_key = parsed['cles'][0]['cle_secrete_base64']
+        # V2 (CleSecreteSerialisee, D-033): secret_base64; fallback V1 legacy
+        key_entry = parsed['cles'][0]
+        decrypted_key = key_entry.get('secret_base64') or key_entry['cle_secrete_base64']
         decrypted_key_bytes: bytes = multibase.decode('m'+decrypted_key)
 
         return decrypted_key_bytes
@@ -253,7 +255,12 @@ class IntakeJobPuller(IntakeHandler):
 
         keys: dict[str, SecretKeyDict] = dict()
         for key in response['secret_keys']:
-            keys[key['cle_id']] = key
+            # V2 (D-033): identificateur = keyId (ou valeur cle_id legacy pour
+            # les cles V1 — formats disjoints, A1)
+            key_id = key.get('keyId') or key.get('cle_id')
+            if key_id is None:
+                raise KeyError("secret_keys: entree sans keyId/cle_id")
+            keys[key_id] = key
 
         leases = response['leases']
         for lease in leases:
@@ -412,7 +419,8 @@ def decrypt_job_key(job: VersionJob) -> (bytes, dict):
     version = job['version']
     key_id = version.get('cle_id') or version['fuuid']
     key = job['keys'][key_id]
-    decrypted_key = key['cle_secrete_base64']
+    # V2 (CleSecreteSerialisee, D-033): secret_base64; fallback V1 legacy
+    decrypted_key = key.get('secret_base64') or key['cle_secrete_base64']
     decrypted_key_bytes: bytes = multibase.decode('m'+decrypted_key)
 
     return decrypted_key_bytes, key
