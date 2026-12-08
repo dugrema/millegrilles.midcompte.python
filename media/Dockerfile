@@ -1,4 +1,4 @@
-FROM nexus.maple.maceroc.com/docker_millegrilles/millegrilles/messages_python:2026.8.36 AS stage1
+FROM nexus.maple.maceroc.com/docker_millegrilles/millegrilles/messages_python:2026.8.38 AS stage1
 
 ARG APT_PROXY
 ARG PIP_INDEX_URL=https://pypi.org/simple/
