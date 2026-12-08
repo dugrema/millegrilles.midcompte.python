@@ -9,7 +9,7 @@ import re
 
 from aiohttp import web
 from aiohttp.web_request import Request
-from ssl import SSLContext
+from ssl import SSLContext, PROTOCOL_TLS_SERVER
 from typing import Optional, Union
 
 from millegrilles_messages.messages import Constantes
@@ -44,7 +44,7 @@ class WebServer:
 
     def _charger_ssl(self):
         configuration = self.__manager.context.configuration
-        self.__ssl_context = SSLContext()
+        self.__ssl_context = SSLContext(PROTOCOL_TLS_SERVER)
         self.__logger.debug("Charger certificat %s" % configuration.cert_path)
         private_cert_file = configuration.cert_path or configuration.key_path
         self.__ssl_context.load_cert_chain(str(private_cert_file), str(configuration.key_path))
