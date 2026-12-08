@@ -1,4 +1,4 @@
-FROM nexus.maple.maceroc.com/docker_millegrilles/millegrilles/messages_python:2026.8.31 AS stage1
+FROM nexus.maple.maceroc.com/docker_millegrilles/millegrilles/messages_python:2026.8.36 AS stage1
 
 ARG APT_PROXY
 ARG PIP_INDEX_URL=https://pypi.org/simple/
@@ -37,6 +37,7 @@ ARG PIP_TRUSTED_HOST=pypi.org
 
 ENV CA_PATH=/run/secrets/millegrille.cert.pem \
     KEY_PATH=/run/secrets/key_cert.pem \
+    XKEY_PATH=/run/secrets/xkey.pem \
     MQ_HOSTNAME=mq \
     MQ_PORT=5673 \
     REDIS_HOSTNAME=redis \

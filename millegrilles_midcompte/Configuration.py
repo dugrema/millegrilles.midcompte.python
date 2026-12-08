@@ -88,6 +88,7 @@ class ConfigurationWeb:
         self.web_cert_pem_path: Optional[str] = None
         # self.web_cert_pem_path = '/run/secrets/cert.pem'
         self.web_key_pem_path = '/run/secrets/key.pem'
+        self.web_xkey_pem_path = '/run/secrets/xkey.pem'
         self.port = 2444
 
     def get_env(self) -> dict:
@@ -116,4 +117,5 @@ class ConfigurationWeb:
         self.ca_pem_path = dict_params.get(ConstantesMessages.ENV_CA_PEM) or self.ca_pem_path
         self.web_cert_pem_path = dict_params.get(ConstantesMessages.ENV_CERT_PEM) or self.web_cert_pem_path
         self.web_key_pem_path = dict_params.get(ConstantesMessages.ENV_KEY_PEM) or self.web_key_pem_path
+        self.web_xkey_pem_path = dict_params.get(ConstantesMessages.ENV_XKEY_PEM) or self.web_xkey_pem_path
         self.port = int(dict_params.get(Constantes.ENV_WEB_PORT) or self.port)

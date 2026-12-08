@@ -84,4 +84,5 @@ class ConfigurationMedia(MilleGrillesBusConfiguration):
         args = _parse_command_line()
         config.parse_config()
         config.parse_args(args)
+        config.reload(fail_fast=True)
         return config

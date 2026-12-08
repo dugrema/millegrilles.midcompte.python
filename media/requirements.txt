@@ -1,4 +1,4 @@
-pytz>=2026.5
+pytz>=2026.6
 aiohttp>=3.14.5,<4
 requests>=2.34.2,<3
 pyjwt
