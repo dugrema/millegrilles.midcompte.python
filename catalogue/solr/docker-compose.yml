@@ -59,6 +59,7 @@ services:
     environment:
       - CA_PATH=/run/secrets/millegrille.pem
       - KEY_PATH=/run/secrets/key_cert.pem
+      - XKEY_PATH=/run/secrets/xkey.pem
       - MQ_HOSTNAME=${MQ_HOSTNAME:-mq}
       - MQ_PORT=${MQ_PORT:-5673}
       - MG_REDIS_HOST=redis
@@ -81,6 +82,8 @@ services:
     secrets:
       - source: solr_relai
         target: key_cert.pem
+      - source: solr_relai_xkey
+        target: xkey.pem
       - source: passwd_redis
         target: passwd.redis.txt
     hostname: solrrelai
@@ -101,6 +104,8 @@ configs:
 secrets:
   solr_relai:
     file: ${MILLEGRILLES_ROOT}/secrets/solr_relai.pem
+  solr_relai_xkey:
+    file: ${MILLEGRILLES_ROOT}/secrets/solr_relai.xkey.pem
   passwd_redis:
     file: ${MILLEGRILLES_ROOT}/secrets/redis.txt
 

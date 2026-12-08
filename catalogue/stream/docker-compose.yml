@@ -21,6 +21,7 @@ services:
       - MG_REDIS_PORT=6379
       - REDIS_PASSWORD_PATH=/run/secrets/passwd.redis.txt
       - KEY_PATH=/run/secrets/key_cert.pem
+      - XKEY_PATH=/run/secrets/xkey.pem
       - CA_PATH=/run/secrets/millegrille.pem
       - DIR_STAGING=/var/opt/millegrilles/staging/streaming
     volumes:
@@ -40,6 +41,8 @@ services:
     secrets:
       - source: stream
         target: key_cert.pem
+      - source: stream_xkey
+        target: xkey.pem
       - source: passwd_redis
         target: passwd.redis.txt
     hostname: stream
@@ -58,5 +61,7 @@ configs:
 secrets:
   stream:
     file: ${MILLEGRILLES_ROOT}/secrets/stream.pem
+  stream_xkey:
+    file: ${MILLEGRILLES_ROOT}/secrets/stream.xkey.pem
   passwd_redis:
     file: ${MILLEGRILLES_ROOT}/secrets/redis.txt

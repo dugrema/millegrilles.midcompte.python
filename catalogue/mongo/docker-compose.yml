@@ -88,6 +88,7 @@ services:
     environment:
       - WEB_PORT=2444
       - KEY_PEM=/run/secrets/key_cert.pem
+      - XKEY_PATH=/run/secrets/xkey.pem
     deploy:
       resources:
         limits:
@@ -103,6 +104,8 @@ services:
     secrets:
       - source: midcompte
         target: key_cert.pem
+      - source: midcompte-xkey
+        target: xkey.pem
       - source: passwd_mongo
         target: passwd.mongo.txt
     hostname: midcompte
@@ -125,5 +128,7 @@ secrets:
     file: ${MILLEGRILLES_ROOT}/secrets/mongo.pem
   midcompte:
     file: ${MILLEGRILLES_ROOT}/secrets/midcompte.pem
+  midcompte-xkey:
+    file: ${MILLEGRILLES_ROOT}/secrets/midcompte.xkey.pem
   passwd_mongo:
     file: ${MILLEGRILLES_ROOT}/secrets/mongo.txt

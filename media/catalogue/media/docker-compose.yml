@@ -16,6 +16,7 @@ services:
       - REDIS_PORT=6379
       - REDIS_PASSWORD_PATH=/run/secrets/passwd.redis.txt
       - KEY_PATH=/run/secrets/key_cert.pem
+      - XKEY_PATH=/run/secrets/xkey.pem
       - CA_PATH=/run/secrets/millegrille.pem
       - DIR_STAGING=/var/opt/millegrilles/staging/media
     volumes:
@@ -35,6 +36,8 @@ services:
     secrets:
       - source: media
         target: key_cert.pem
+      - source: media-xkey
+        target: xkey.pem
       - source: passwd_redis
         target: passwd.redis.txt
     networks:
@@ -50,6 +53,7 @@ services:
       - REDIS_PORT=6379
       - REDIS_PASSWORD_PATH=/run/secrets/passwd.redis.txt
       - KEY_PATH=/run/secrets/key_cert.pem
+      - XKEY_PATH=/run/secrets/xkey.pem
       - CA_PATH=/run/secrets/millegrille.pem
       - DIR_STAGING=/var/opt/millegrilles/staging/media
     volumes:
@@ -67,6 +71,8 @@ services:
     secrets:
       - source: media
         target: key_cert.pem
+      - source: media-xkey
+        target: xkey.pem
       - source: passwd_redis
         target: passwd.redis.txt
     networks:
@@ -79,5 +85,7 @@ configs:
 secrets:
   media:
     file: ${MILLEGRILLES_ROOT}/secrets/media_images.pem
+  media-xkey:
+    file: ${MILLEGRILLES_ROOT}/secrets/media_images.xkey.pem
   passwd_redis:
     file: ${MILLEGRILLES_ROOT}/secrets/redis.txt
