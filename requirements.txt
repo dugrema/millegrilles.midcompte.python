@@ -1,4 +1,4 @@
-pytz>=2026.5
+pytz>=2026.6
 pymongo>=3.13.0,<4.0
 aiohttp>=3.14.5,<4
 requests>=2.34.2,<3
@@ -7,4 +7,4 @@ pytest==9.1.1
 redis>=8.2.0,<9
 
 --extra-index-url https://libs.millegrilles.com/python/dist
-millegrilles-messages>=2026.8.32
+millegrilles-messages>=2026.8.36
