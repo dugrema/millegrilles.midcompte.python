@@ -7,4 +7,4 @@ pytest==9.1.1
 redis>=8.2.0,<9
 
 --extra-index-url https://libs.millegrilles.com/python/dist
-millegrilles-messages>=2026.8.38
+millegrilles-messages>=2026.8.39
