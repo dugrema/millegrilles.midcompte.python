@@ -155,7 +155,7 @@ class IntakeHandler:
                 timeout = aiohttp.ClientTimeout(connect=5, total=600)
                 connector = self._context.get_tcp_connector()
                 session = aiohttp.ClientSession(timeout=timeout, connector=connector)
-                session.verify = self._context.tls_method != 'nocheck'
+                # session.verify = self._context.tls_method != 'nocheck'
                 try:
                     await filehost_authenticate(self._context, session)
                     self.__session = session
