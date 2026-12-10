@@ -35,6 +35,8 @@ services:
     secrets:
       - source: media
         target: key_cert.pem
+      - source: media_xkey
+        target: xkey.pem
       - source: passwd_redis
         target: passwd.redis.txt
     networks:
@@ -69,7 +71,7 @@ services:
     secrets:
       - source: media
         target: key_cert.pem
-      - source: media-xkey
+      - source: media_xkey
         target: xkey.pem
       - source: passwd_redis
         target: passwd.redis.txt
@@ -83,7 +85,7 @@ configs:
 secrets:
   media:
     file: ${MILLEGRILLES_ROOT}/secrets/media_images.pem
-  media-xkey:
+  media_xkey:
     file: ${MILLEGRILLES_ROOT}/secrets/media_images.xkey.pem
   passwd_redis:
     file: ${MILLEGRILLES_ROOT}/secrets/redis.txt
