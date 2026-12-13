@@ -1,4 +1,4 @@
-FROM nexus.maple.maceroc.com/docker_millegrilles/millegrilles/messages_python:2026.8.46 AS stage1
+FROM nexus.maple.maceroc.com/docker_millegrilles/millegrilles/messages_python:2026.9.54 AS stage1
 
 ARG PIP_INDEX_URL=https://pypi.org/simple/
 ARG PIP_TRUSTED_HOST=pypi.org
@@ -10,6 +10,7 @@ ENV BUILD_FOLDER=/opt/millegrilles/build \
     PIP_INDEX_URL="$PIP_INDEX_URL" \
     PIP_TRUSTED_HOST="$PIP_TRUSTED_HOST" \
     KEY_PEM=/run/secrets/key_cert.pem \
+    XKEY_PEM=/run/secrets/xkey.pem \
     CA_PEM=/run/secrets/pki.millegrille.cert \
     MQ_URL=https://mq:8443/rabbitmq \
     MQ_HOSTNAME=mq \
